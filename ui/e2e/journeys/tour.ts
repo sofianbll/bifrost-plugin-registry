@@ -102,6 +102,7 @@ export async function tourJourney({
     await setExpert(true);
     await button("Help for My models").click();
     await expect(helpPanel.getByRole("term").filter({ hasText: "Common model ID" })).toHaveCount(1);
+    await helpPanel.hover(); // Move off the stale navigation hover so Escape reaches this panel, not its tooltip.
     await page.keyboard.press("Escape");
     await expect(helpPanel).toHaveCount(0);
     await setExpert(false);
